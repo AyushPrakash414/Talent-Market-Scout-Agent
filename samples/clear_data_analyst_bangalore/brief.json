@@ -1,0 +1,159 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The Bangalore Data Analyst market is experiencing strong demand, with 49 postings in the last month and a surge of 20 new roles this week. Compensation is moderate, centering around a median of ₹1.28 M, making the talent pool competitive. Employers are prioritising AI and modern BI skills such as Power BI, SQL, and data visualization.",
+  "insights": [
+    {
+      "category": "Demand",
+      "finding": "49 unique Data Analyst postings in Bangalore over the past 30 days, with 20 posted in the last 7 days.",
+      "confidence": "High",
+      "posting_count": 49
+    },
+    {
+      "category": "Compensation",
+      "finding": "Median annual compensation is ₹1,275,000, with a disclosed range from ₹600,000 to ₹1,950,000 across 6 postings.",
+      "confidence": "Medium",
+      "posting_count": 6
+    },
+    {
+      "category": "Skills",
+      "finding": "AI is the most frequently mentioned skill, appearing in 5 postings, followed by Power BI and Analytics (3 each).",
+      "confidence": "Low",
+      "posting_count": 5
+    }
+  ],
+  "salary_stats": {
+    "currency": "INR",
+    "period": "annual",
+    "min_annual": 600000.0,
+    "p25_annual": 1100000.0,
+    "median_annual": 1275000.0,
+    "p75_annual": 1562500.0,
+    "max_annual": 1950000.0,
+    "disclosed_count": 6,
+    "total_postings": 49,
+    "disclosure_rate_pct": 12.2
+  },
+  "top_employers": [
+    {
+      "company": "Eurofins GSC IT DC",
+      "count": 3
+    },
+    {
+      "company": "Smiths Detection",
+      "count": 2
+    },
+    {
+      "company": "Euromonitor",
+      "count": 2
+    },
+    {
+      "company": "HyrHub",
+      "count": 2
+    },
+    {
+      "company": "Labcorp",
+      "count": 2
+    },
+    {
+      "company": "India’s first online school",
+      "count": 1
+    },
+    {
+      "company": "ascendion",
+      "count": 1
+    },
+    {
+      "company": "Gururo",
+      "count": 1
+    }
+  ],
+  "top_skills": [
+    {
+      "skill": "AI",
+      "count": 5
+    },
+    {
+      "skill": "Power BI",
+      "count": 3
+    },
+    {
+      "skill": "Analytics",
+      "count": 3
+    },
+    {
+      "skill": "SQL",
+      "count": 2
+    },
+    {
+      "skill": "Data Visualization",
+      "count": 2
+    },
+    {
+      "skill": "Data Governance",
+      "count": 2
+    },
+    {
+      "skill": "Data Analysis",
+      "count": 2
+    },
+    {
+      "skill": "Reporting",
+      "count": 2
+    },
+    {
+      "skill": "Data Science",
+      "count": 2
+    },
+    {
+      "skill": "Python",
+      "count": 1
+    },
+    {
+      "skill": "Tableau",
+      "count": 1
+    },
+    {
+      "skill": "Azure",
+      "count": 1
+    },
+    {
+      "skill": "ETL",
+      "count": 1
+    },
+    {
+      "skill": "Data Pipelines",
+      "count": 1
+    },
+    {
+      "skill": "Cloud Platforms",
+      "count": 1
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst – Business Intelligence",
+    "salary_band_text": "₹6,00,000 – ₹1,95,00,000 (median ₹12,75,000)",
+    "top_skills": [
+      "AI",
+      "Power BI",
+      "Analytics",
+      "SQL",
+      "Data Visualization",
+      "Data Governance",
+      "Reporting",
+      "Python"
+    ],
+    "rationale": "High posting volume and a focus on AI‑driven analytics suggest candidates expect modern BI tools and advanced analytical capabilities. Positioning the role with a clear AI and BI focus and offering a salary within the disclosed market range will improve attraction."
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Strong demand with 49 postings (20 in the last week) but moderate salary ranges indicate a competitive talent environment."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": null,
+    "postings_analyzed": 49,
+    "search_retries": 0,
+    "assumptions": []
+  }
+}

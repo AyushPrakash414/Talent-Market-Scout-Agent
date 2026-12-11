@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talent Market Scout — Joveo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Talent Market Scout</span>
+        <span class="brand-tag">LangGraph HITL</span>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="user-pill" title="User ID for LangGraph Store long-term memory">
+          <span class="user-label">Profile</span>
+          <input id="userIdInput" type="text" value="recruiter_1" aria-label="User Profile ID" />
+        </label>
+        <div id="memoryBadge" class="memory-badge" title="Saved preferences in LangGraph Store">
+          Memory: empty
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark or light mode" title="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero / Prompt Composer -->
+    <section class="composer-section">
+      <h1 class="hero-title">Evidence-backed hiring briefs, in one pass.</h1>
+      <p class="hero-subtitle">
+        Enter a role and location. Ambiguous requests pause for clarification; clear ones go straight to live market data.
+      </p>
+
+      <form id="scoutForm" class="composer-box">
+        <input
+          id="requestInput"
+          type="text"
+          placeholder="e.g. Data Analyst, Bangalore — or try an ambiguous one like Engineer, Texas"
+          autocomplete="off"
+          required
+        />
+        <button id="runBtn" class="btn-primary" type="submit">
+          <span>Scout Market</span>
+        </button>
+      </form>
+
+      <div class="quick-row">
+        <span class="quick-label">Try or inspect:</span>
+        <button class="chip-btn" type="button" data-prompt="Data Analyst, Bangalore">Clear: Data Analyst, Bangalore</button>
+        <button class="chip-btn" type="button" data-prompt="Engineer, Texas">Ambiguous: Engineer, Texas</button>
+        <span class="quick-divider"></span>
+        <button id="loadSample1" class="chip-btn chip-outline" type="button">Load Saved Sample 1 (0 API calls)</button>
+        <button id="loadSample2" class="chip-btn chip-outline" type="button">Load Saved Sample 2 (0 API calls)</button>
+      </div>
+
+      <!-- Graph Pipeline Strip -->
+      <div class="pipeline-strip" id="pipelineStrip" aria-label="Agent workflow stages">
+        <div class="step" data-step="intake">1. Intake</div>
+        <div class="step" data-step="clarify">2. Clarify (HITL)</div>
+        <div class="step" data-step="plan">3. Plan</div>
+        <div class="step" data-step="fetch">4. Fetch &amp; Dedupe</div>
+        <div class="step" data-step="analyze">5. Batch Analyze</div>
+        <div class="step" data-step="brief">6. Market Brief</div>
+      </div>
+    </section>
+
+    <!-- Status / Loading Banner -->
+    <section id="statusBanner" class="status-banner hidden" role="status"></section>
+
+    <!-- HITL Pause Card -->
+    <section id="hitlCard" class="card hitl-card hidden">
+      <div class="hitl-header">
+        <span class="pill pill-orange">Human-in-the-Loop Pause</span>
+        <span class="thread-meta" id="threadMeta"></span>
+      </div>
+      <h2 class="card-title" id="hitlMessage">Please clarify a few details before I search:</h2>
+      <ol id="questionsList" class="questions-list"></ol>
+      <form id="resumeForm" class="resume-form">
+        <textarea
+          id="answerInput"
+          rows="2"
+          placeholder="Reply naturally, e.g. Software Engineer, Austin, Senior, USD"
+          required
+        ></textarea>
+        <div class="resume-actions">
+          <button id="resumeBtn" class="btn-primary" type="submit">Resume Thread</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Market Brief Output -->
+    <section id="briefSection" class="brief-section hidden">
+      <div class="brief-header card">
+        <div class="brief-header-top">
+          <div>
+            <p class="eyebrow">TALENT MARKET BRIEF</p>
+            <h2 id="briefTitle" class="brief-title"></h2>
+          </div>
+          <div class="brief-actions">
+            <span id="outlookPill" class="pill"></span>
+            <button id="downloadJsonBtn" class="btn-secondary" type="button">Download JSON</button>
+            <button id="downloadMdBtn" class="btn-secondary" type="button">Download MD</button>
+          </div>
+        </div>
+        <p id="outlookReason" class="outlook-reason"></p>
+        <p id="briefSummary" class="brief-summary"></p>
+      </div>
+
+      <!-- Compensation + Demand Metrics -->
+      <div class="metrics-grid">
+        <div class="card metric-card">
+          <span class="metric-label">Median Annual Pay</span>
+          <strong id="metricMedian" class="metric-value">—</strong>
+          <span id="metricRange" class="metric-sub"></span>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">Pay Disclosure Rate</span>
+          <strong id="metricDisclosure" class="metric-value">—</strong>
+          <span id="metricDisclosureSub" class="metric-sub"></span>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">Postings Analyzed</span>
+          <strong id="metricPostings" class="metric-value">—</strong>
+          <span id="metricRetries" class="metric-sub"></span>
+        </div>
+      </div>
+
+      <!-- Key Insights -->
+      <div class="card">
+        <h3 class="section-heading">Key Insights</h3>
+        <div id="insightsList" class="insights-list"></div>
+      </div>
+
+      <!-- Two-Column Breakdown: Skills & Employers -->
+      <div class="two-col">
+        <div class="card">
+          <h3 class="section-heading">Top Requested Skills</h3>
+          <div id="skillsList" class="bar-list"></div>
+        </div>
+        <div class="card">
+          <h3 class="section-heading">Top Hiring Employers</h3>
+          <div id="employersList" class="bar-list"></div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="card rec-card">
+        <h3 class="section-heading">Campaign Recommendations</h3>
+        <div class="rec-grid">
+          <div>
+            <span class="rec-label">Suggested Job Title</span>
+            <p id="recTitle" class="rec-val"></p>
+          </div>
+          <div>
+            <span class="rec-label">Recommended Salary Band</span>
+            <p id="recSalary" class="rec-val"></p>
+          </div>
+        </div>
+        <div class="rec-skills-wrap">
+          <span class="rec-label">Lead Skills</span>
+          <div id="recSkills" class="tags-wrap"></div>
+        </div>
+        <p id="recRationale" class="rec-rationale"></p>
+      </div>
+
+      <!-- Run Notes & Trace -->
+      <details class="card trace-card">
+        <summary class="trace-summary">Run Notes &amp; Execution Trace</summary>
+        <div id="runNotesBody" class="trace-body"></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

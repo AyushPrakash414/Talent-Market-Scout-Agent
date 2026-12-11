@@ -1,0 +1,169 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "summary": "Austin's Software Engineer market is vibrant, with 48 active postings and half of them appearing in the past week. Compensation is robust, centering around $153k median, and key skills like AI, Cloud, and Security dominate requirements.",
+  "insights": [
+    {
+      "category": "Demand",
+      "finding": "48 total Software Engineer postings in Austin, with 25 posted in the last 7 days, showing strong immediate demand.",
+      "confidence": "Medium",
+      "posting_count": 25
+    },
+    {
+      "category": "Compensation",
+      "finding": "Median annual compensation is $153,280, with the 75th percentile at $172,347, reflecting high pay levels for this role.",
+      "confidence": "High",
+      "posting_count": 48
+    },
+    {
+      "category": "Skills",
+      "finding": "AI appears in 9 postings, making it the most frequently required skill, followed by Cloud (8) and Security (7).",
+      "confidence": "Low",
+      "posting_count": 9
+    },
+    {
+      "category": "Competition",
+      "finding": "Elastic leads hiring with 6 postings, indicating competitive interest among top tech employers.",
+      "confidence": "Low",
+      "posting_count": 6
+    }
+  ],
+  "salary_stats": {
+    "currency": "USD",
+    "period": "annual",
+    "min_annual": 98256.67,
+    "p25_annual": 126766.33,
+    "median_annual": 153280.17,
+    "p75_annual": 172347.37,
+    "max_annual": 321408.94,
+    "disclosed_count": 48,
+    "total_postings": 48,
+    "disclosure_rate_pct": 100.0
+  },
+  "top_employers": [
+    {
+      "company": "Elastic",
+      "count": 6
+    },
+    {
+      "company": "Emerson",
+      "count": 4
+    },
+    {
+      "company": "Oracle Corporation",
+      "count": 3
+    },
+    {
+      "company": "IBM",
+      "count": 2
+    },
+    {
+      "company": "Procore",
+      "count": 2
+    },
+    {
+      "company": "Charles Schwab",
+      "count": 2
+    },
+    {
+      "company": "Apex Systems",
+      "count": 2
+    },
+    {
+      "company": "Panic Button",
+      "count": 2
+    }
+  ],
+  "top_skills": [
+    {
+      "skill": "AI",
+      "count": 9
+    },
+    {
+      "skill": "Cloud",
+      "count": 8
+    },
+    {
+      "skill": "Security",
+      "count": 7
+    },
+    {
+      "skill": "Java",
+      "count": 3
+    },
+    {
+      "skill": "C++",
+      "count": 2
+    },
+    {
+      "skill": "Distributed Systems",
+      "count": 2
+    },
+    {
+      "skill": "GCP",
+      "count": 2
+    },
+    {
+      "skill": "Data Engineering",
+      "count": 2
+    },
+    {
+      "skill": "Database Internals",
+      "count": 2
+    },
+    {
+      "skill": "Game Development",
+      "count": 2
+    },
+    {
+      "skill": "Ruby",
+      "count": 1
+    },
+    {
+      "skill": "Quantum Computing",
+      "count": 1
+    },
+    {
+      "skill": "Frontend",
+      "count": 1
+    },
+    {
+      "skill": "DevSecOps",
+      "count": 1
+    },
+    {
+      "skill": "Serverless",
+      "count": 1
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Senior Software Engineer",
+    "salary_band_text": "USD 150k–170k (median to 75th percentile)",
+    "top_skills": [
+      "AI",
+      "Cloud",
+      "Security",
+      "Java",
+      "C++",
+      "Distributed Systems",
+      "GCP",
+      "Data Engineering"
+    ],
+    "rationale": "Strong demand and generous compensation suggest positioning the role as a senior-level opportunity with a competitive pay package to attract top talent."
+  },
+  "hiring_outlook": {
+    "label": "Favourable",
+    "reason": "Strong posting volume (48 total, 25 in the last week) and high median compensation indicate a favourable hiring environment."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What specific engineering discipline are you hiring for (e.g., Software Engineer, Mechanical Engineer, Electrical Engineer)?",
+      "Which city or metropolitan area in Texas should the position be based in?",
+      "Is this role remote, and if so, are there any location restrictions (e.g., remote within Texas or nationwide)?"
+    ],
+    "answers_given": "Software Engineer, Austin, Senior, USD",
+    "postings_analyzed": 48,
+    "search_retries": 0,
+    "assumptions": []
+  }
+}

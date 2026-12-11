@@ -1,0 +1,22 @@
+# Environments & secrets
+.env
+.venv/
+venv/
+
+# Assessment PDF & planning scratch (explicitly excluded)
+Joveo_Talent_Agent_Assessment.pdf
+mico.pdf
+implementation_plan.md
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

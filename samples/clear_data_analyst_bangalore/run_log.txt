@@ -1,0 +1,21 @@
+Request: Data Analyst, Bangalore
+Thread ID: 54d82eb5-8e9b-4a4d-9627-0db625d8bf55
+Adzuna API calls used: 1
+Clarifying questions asked: None (clear request)
+Clarifying answer given: N/A
+Postings analyzed: 49
+Search retries used: 0
+
+--- Execution Trace ---
+Node 'intake_request' executed.
+Node 'plan_search' executed.
+Node 'fetch_postings' executed.
+Node 'analyze_batch' executed.
+Node 'analyze_batch' executed.
+Node 'write_brief' executed.
+Node 'update_memory' executed.
+
+--- Search Notes ---
+Search plan: titles=['Data Analyst', 'Business Analyst', 'Data Insights Analyst'], where='Bangalore', country='in', max_days_old=30
+Fetched 50 postings for what='Data Analyst', where='Bangalore' (total available: 212).
+Unique postings after deduplication: 49.
