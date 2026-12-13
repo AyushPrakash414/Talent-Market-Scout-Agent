@@ -3,10 +3,14 @@
 .venv/
 venv/
 
-# Assessment PDF & planning scratch (explicitly excluded)
+# Assessment PDF & planning/LaTeX scratch (explicitly excluded)
 Joveo_Talent_Agent_Assessment.pdf
 mico.pdf
 implementation_plan.md
+main.tex
+*.aux
+*.toc
+*.out
 
 # Python caches
 __pycache__/
