@@ -14,6 +14,12 @@ client = TestClient(app)
 
 
 def test_t3_1_index_and_samples_endpoints():
+    assert client.head("/").status_code == 200
+    assert client.get("/health").status_code == 200
+    assert client.head("/health").status_code == 200
+    assert client.get("/api/health").status_code == 200
+    assert client.head("/api/health").status_code == 200
+
     resp = client.get("/")
     assert resp.status_code == 200
     assert "Talent Market Scout" in resp.text

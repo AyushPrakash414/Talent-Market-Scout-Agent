@@ -70,12 +70,13 @@ def _format_graph_response(result: dict[str, Any], thread_id: str, user_id: str)
     }
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def serve_index() -> FileResponse:
     return FileResponse(str(STATIC_DIR / "index.html"))
 
 
-@app.get("/api/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
