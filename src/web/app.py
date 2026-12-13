@@ -75,6 +75,11 @@ def serve_index() -> FileResponse:
     return FileResponse(str(STATIC_DIR / "index.html"))
 
 
+@app.get("/api/health")
+def health_check() -> dict[str, str]:
+    return {"status": "ok"}
+
+
 @app.post("/api/scout/start")
 def start_scout(req: StartScoutRequest) -> dict[str, Any]:
     raw = req.raw_request.strip()
